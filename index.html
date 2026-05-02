@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dr. Farhan Ullah — AI Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ════════════════════════  SIDEBAR  ════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-mark">
+      <span class="logo-hex">⬡</span>
+      <div class="logo-text">
+        <span class="logo-name">Dr. Farhan</span>
+        <span class="logo-sub">AI Assistant</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">◀</button>
+  </div>
+
+  <button class="new-chat-btn" id="newChatBtn">
+    <span class="btn-icon">＋</span>
+    <span>New Session</span>
+  </button>
+
+  <div class="sidebar-section">
+    <span class="section-label">FILE HISTORY</span>
+    <ul class="file-history" id="fileHistory">
+      <li class="history-empty">No files generated yet</li>
+    </ul>
+  </div>
+
+  <div class="sidebar-section">
+    <span class="section-label">CAPABILITIES</span>
+    <ul class="caps-list">
+      <li class="cap-item"><span class="cap-dot py"></span>Python (.py)</li>
+      <li class="cap-item"><span class="cap-dot html"></span>HTML / CSS / JS</li>
+      <li class="cap-item"><span class="cap-dot java"></span>Java (.java)</li>
+      <li class="cap-item"><span class="cap-dot sh"></span>Shell (.sh)</li>
+      <li class="cap-item"><span class="cap-dot vision"></span>Vision Analysis</li>
+    </ul>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="status-indicator" id="statusIndicator">
+      <span class="status-dot"></span>
+      <span class="status-text">Connecting…</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════════════════  MAIN AREA  ════════════════════════ -->
+<main class="main" id="main">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    <div class="topbar-center">
+      <span class="model-badge">claude-opus-4-5</span>
+      <span class="topbar-title">Dr. Farhan Ullah AI Assistant</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="voiceToggle" title="Toggle voice output">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span class="icon-label">Voice</span>
+      </button>
+      <button class="icon-btn" id="cameraToggle" title="Toggle camera">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        <span class="icon-label">Camera</span>
+      </button>
+      <button class="icon-btn" id="screenToggle" title="Share screen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="icon-label">Screen</span>
+      </button>
+      <button class="icon-btn danger" id="clearBtn" title="Clear chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vision Preview Strip -->
+  <div class="vision-strip" id="visionStrip" style="display:none">
+    <div class="vision-label">
+      <span class="pulse-dot"></span>
+      <span id="visionLabel">Live Feed Active</span>
+    </div>
+    <video id="videoPreview" autoplay muted playsinline></video>
+    <button class="stop-vision-btn" id="stopVision">Stop ✕</button>
+  </div>
+
+  <!-- Chat Messages -->
+  <div class="chat-area" id="chatArea">
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-hex-grid">
+        <div class="hex h1"></div><div class="hex h2"></div><div class="hex h3"></div>
+        <div class="hex h4"></div><div class="hex h5"></div><div class="hex h6"></div>
+      </div>
+      <div class="welcome-content">
+        <h1 class="welcome-title">Dr. Farhan Ullah</h1>
+        <p class="welcome-sub">Senior AI Coding Assistant</p>
+        <div class="welcome-chips">
+          <button class="chip" onclick="sendQuickPrompt('Write a Python Flask REST API with authentication')">Flask REST API</button>
+          <button class="chip" onclick="sendQuickPrompt('Create a responsive HTML dashboard with dark theme')">HTML Dashboard</button>
+          <button class="chip" onclick="sendQuickPrompt('Write a Java Spring Boot microservice')">Java Microservice</button>
+          <button class="chip" onclick="sendQuickPrompt('Write a bash deployment script for a Node.js app on Ubuntu')">Deploy Script</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Area -->
+  <div class="input-zone">
+    <div class="input-wrapper">
+      <div class="attach-row" id="attachRow" style="display:none">
+        <div class="attach-preview" id="attachPreview">
+          <img id="attachThumb" src="" alt="Capture" />
+          <button class="remove-attach" id="removeAttach">✕</button>
+        </div>
+      </div>
+      <div class="input-row">
+        <button class="attach-btn" id="captureBtn" title="Capture frame from active feed">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M6.94 6.94A8 8 0 1 0 17.06 17.06"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/></svg>
+        </button>
+        <textarea
+          class="chat-input"
+          id="chatInput"
+          placeholder="Ask Dr. Farhan anything… generate code, analyze screens, debug…"
+          rows="1"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" title="Send (Enter)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="input-hints">
+        <span>Enter to send · Shift+Enter for new line · Voice output: <span id="voiceState">OFF</span></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
